@@ -831,15 +831,20 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
-            // 7 Canonical Official Packages
+            // 12 Canonical Official Packages (Beginner & Intermediate)
             const OFFICIAL_PACKAGES = {
-                'group': { name: 'Group Surf Lesson', price: 5000, duration: '1 Hour 15 Mins', badge: 'Most Popular', desc: '15-min theory & safety, plus 1h guided surfing in waist-deep water. Softboard & leash included.', img: 'images/69546.jpg.jpeg' },
-                'semi-private': { name: 'Semi-Private Lesson', price: 6000, duration: '1 Hour 15 Mins', badge: 'Best for Couples', desc: '1 coach for 2 students. Perfect for couples or 2 friends who want dedicated attention together.', img: 'images/69606.jpg.jpeg' },
-                'private': { name: 'Private Surf Lesson', price: 8000, duration: '1 Hour 15 Mins', badge: '1-on-1 Focus', desc: 'Undivided attention from your senior coach. Maximum wave count and personalized technique feedback.', img: 'images/69535.jpg.jpeg' },
-                'kids': { name: 'Kids Surf Lesson', price: 6000, duration: '1 Hour', badge: 'Ages 5-12', desc: 'Safe, gentle 1-on-1 instruction in shallow waist-deep water with soft safety surfboards.', img: 'images/20713.jpg.jpeg' },
-                'oneday': { name: '1-Day Surf Course', price: 13000, duration: '2 Sessions (2.5h Total)', badge: 'Fast-Track Pop-Up', desc: 'Both morning and afternoon coached sessions in one day for rapid pop-up progress.', img: 'images/20702.jpg.jpeg' },
-                'threeday': { name: '3-Day Surf Package', price: 21000, duration: '3 Days (1.25h/day)', badge: '3-Day Course', desc: 'One 1h 15m session per day for 3 days. Master standing up consistently and catching green waves.', img: 'images/20681.jpg.jpeg' },
-                'fiveday': { name: '5-Day Surf Package', price: 30000, duration: '5 Days (1.25h/day)', badge: 'Complete Surfer', desc: 'Daily coached session for 5 days. Learn advanced pop-up, wave selection, and independent surfing.', img: 'images/69528.jpg.jpeg' }
+                'beginner-private': { name: 'Beginner – Private Lesson (1 person)', price: 9000, duration: '1.5 hours', badge: '1-on-1 Focus', desc: 'Undivided 1-on-1 attention from your coach for maximum wave count and rapid beginner confidence.', img: 'images/69535.jpg.jpeg' },
+                'beginner-semi-private': { name: 'Beginner – Semi-Private Lesson', price: 7000, duration: '1 hour 15 minutes', badge: 'Best for Couples', desc: '1 coach for 2 students. Designed for couples or 2 friends who want personalized coaching together.', img: 'images/69606.jpg.jpeg' },
+                'beginner-group': { name: 'Beginner – Group Lesson', price: 5000, duration: '1 hour', badge: 'Popular', desc: 'Learn the fundamentals in a friendly, supportive small group on Hiriketiya\'s gentle sand-bottom break.', img: 'images/69546.jpg.jpeg' },
+                'beginner-1day': { name: 'Beginner – 1-Day Course', price: 14000, duration: '1 Day', badge: 'Beginner Course', desc: 'Intensive 1-day beginner program focused on ocean safety, paddling, and consistent pop-ups.', img: 'images/20702.jpg.jpeg' },
+                'beginner-3day': { name: 'Beginner – 3-Day Course', price: 21000, duration: '3 Days', badge: 'Beginner Course', desc: '3-day beginner progression covering board control, paddling out, and catching waves confidently.', img: 'images/20681.jpg.jpeg' },
+                'beginner-5day': { name: 'Beginner – 5-Day Course', price: 32000, duration: '5 Days', badge: 'Beginner Course', desc: 'Complete 5-day beginner academy from first-time surfer to riding waves independently.', img: 'images/69528.jpg.jpeg' },
+                'intermediate-private': { name: 'Intermediate – Private Lesson (1 person)', price: 12000, duration: '1.5 hours', badge: '1-on-1 Pro Coaching', desc: 'Dedicated 1-on-1 intermediate coaching to refine turns, timing, speed generation, and wave reading.', img: 'images/20702.jpg.jpeg' },
+                'intermediate-semi-private': { name: 'Intermediate – Semi-Private Lesson', price: 9000, duration: '1.5 hours', badge: 'Best Value Duo', desc: 'Extended 1.5-hour session for 2 intermediate surfers working on trimming, turns, and wave selection.', img: 'images/20681.jpg.jpeg' },
+                'intermediate-group': { name: 'Intermediate – Group Lesson', price: 7000, duration: '1 hour 15 minutes', badge: 'Small Group', desc: 'Guided group session in the outer lineup focused on catching clean waves and improving flow.', img: 'images/69528.jpg.jpeg' },
+                'intermediate-1day': { name: 'Intermediate – 1-Day Course', price: 20000, duration: '1 Day', badge: 'Intermediate Course', desc: 'Full-day intermediate coaching focused on green-wave timing, angle take-offs, and speed.', img: 'images/20702.jpg.jpeg' },
+                'intermediate-3day': { name: 'Intermediate – 3-Day Course', price: 27000, duration: '3 Days', badge: 'Intermediate Course', desc: '3-day intermediate progression refining bottom turns, cutbacks, and consistent wave selection.', img: 'images/20681.jpg.jpeg' },
+                'intermediate-5day': { name: 'Intermediate – 5-Day Course', price: 25000, duration: '5 Days', badge: 'Intermediate Course', desc: '5-day intermediate surf training to build style, flow, and confidence across changing conditions.', img: 'images/69528.jpg.jpeg' }
             };
 
             let currentPackages = { ...OFFICIAL_PACKAGES };

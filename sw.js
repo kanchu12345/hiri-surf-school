@@ -1,11 +1,11 @@
-const CACHE_NAME = 'hiri-surf-v3.1';
+const CACHE_NAME = 'hiri-surf-v4.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './location.html',
   './surf-guide.html',
-  './style.css?v=3.1',
-  './app.js?v=3.1',
+  './style.css?v=4.0',
+  './app.js?v=4.0',
   './manifest.json',
   './images/wave-icon.png',
   './images/favicon.png'
@@ -39,10 +39,28 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: Stale-while-revalidate for super fast mobile loads with offline fallback
+// Fetch: Network-first for HTML pages so updates show immediately; stale-while-revalidate for static assets
 self.addEventListener('fetch', (event) => {
   // Skip non-GET or chrome-extension requests
   if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) return;
+
+  const isHtmlRequest = event.request.mode === 'navigate' ||
+    (event.request.headers.get('accept') || '').includes('text/html');
+
+  if (isHtmlRequest) {
+    event.respondWith(
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+        }
+        return networkResponse;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
