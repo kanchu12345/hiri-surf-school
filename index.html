@@ -222,7 +222,7 @@
               "name": "What surf lessons are available at Hiri Surf School?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "We provide Group Surf Lessons (5,000 LKR), Semi-Private Lessons for couples/friends (6,000 LKR), Private 1-on-1 Surf Coaching (8,000 LKR), Kids Surf Lessons (6,000 LKR), and Multi-Day Surf Packages (1-Day, 3-Day, and 5-Day courses)."
+                "text": "We offer separate Beginner and Intermediate surf lessons and multi-day courses. Beginner lessons: Group (LKR 5,000/person), Semi-Private (LKR 7,000/person), Private (LKR 9,000), and 1/3/5-Day Courses (LKR 14,000 / 21,000 / 32,000). Intermediate lessons: Group (LKR 7,000/person), Semi-Private (LKR 9,000/person), Private (LKR 12,000), and 1/3/5-Day Courses (LKR 20,000 / 27,000 / 25,000)."
               }
             },
             {
@@ -565,233 +565,322 @@
         <div class="container">
             <div class="section-header text-center">
                 <h2>Surf Lessons &amp; Transparent Prices</h2>
-                <p>Gentle sand-bottom waves and experienced local coaches make Hiriketiya Beach the perfect place to learn.</p>
-            </div>
-            
-            <div class="grid-cols-4 packages-grid" id="packagesGridContainer">
-                <!-- Package 1: Group Lesson -->
-                <article class="package-card">
-                    <div class="package-img-wrapper">
-                        <img src="images/69546.jpg.jpeg" alt="Group Surf Lessons Hiriketiya Beach with Local Coach" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>Group Surf Lesson</span>
-                        </div>
-                        <span class="package-badge">Popular</span>
-                    </div>
-                    <div class="package-content">
-                        <h3 class="package-title">Group Surf Lesson</h3>
-                        <div class="package-meta">
-                            <div class="package-meta-item">⏱ 1h 15m</div>
-                            <div class="package-meta-item">🌊 Beginners</div>
-                        </div>
-                        <p class="package-description">Have fun learning to surf together in a friendly, supportive small group environment.</p>
-                        <ul class="package-features">
-                            <li class="package-feature-item">Softboard &amp; leash included</li>
-                            <li class="package-feature-item">Local experienced coaches</li>
-                            <li class="package-feature-item">UV Rashguard included</li>
-                            <li class="package-feature-item">Beach theory &amp; ocean safety</li>
-                        </ul>
-                        <div class="package-footer">
-                            <div class="package-price">
-                                <span class="package-price-amount">5,000 LKR</span>
-                                <span class="package-price-suffix">/ guest</span>
-                            </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='group'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Package 2: Semi-Private Lesson (Highlighted) -->
-                <article class="package-card" style="border: 2px solid var(--color-accent); transform: translateY(-4px);">
-                    <div class="package-img-wrapper">
-                        <img src="images/69606.jpg.jpeg" alt="Semi-Private Couples &amp; Friends Surf Lessons Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>Semi-Private Lesson</span>
-                        </div>
-                        <span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">Best for Couples &amp; Friends</span>
-                    </div>
-                    <div class="package-content">
-                        <h3 class="package-title">Semi-Private Lesson</h3>
-                        <div class="package-meta">
-                            <div class="package-meta-item">⏱ 1h 15m</div>
-                            <div class="package-meta-item">👥 2 Guests per Coach</div>
-                        </div>
-                        <p class="package-description">Designed specifically for couples or 2 friends who want dedicated coach focus together.</p>
-                        <ul class="package-features">
-                            <li class="package-feature-item">1 Coach for 2 students</li>
-                            <li class="package-feature-item">Shared surf fun together</li>
-                            <li class="package-feature-item">All surf gear included</li>
-                            <li class="package-feature-item">Personalized wave selection</li>
-                        </ul>
-                        <div class="package-footer">
-                            <div class="package-price">
-                                <span class="package-price-amount">6,000 LKR</span>
-                                <span class="package-price-suffix">/ guest</span>
-                            </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='semi-private'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Package 3: Private Lesson -->
-                <article class="package-card">
-                    <div class="package-img-wrapper">
-                        <img src="images/69535.jpg.jpeg" alt="Private 1-on-1 Surf Coaching in Hiriketiya Sri Lanka" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>Private Surf Lesson</span>
-                        </div>
-                        <span class="package-badge">1-on-1 Focus</span>
-                    </div>
-                    <div class="package-content">
-                        <h3 class="package-title">Private Surf Lesson</h3>
-                        <div class="package-meta">
-                            <div class="package-meta-item">⏱ 1h 15m</div>
-                            <div class="package-meta-item">🎯 1-on-1 Coaching</div>
-                        </div>
-                        <p class="package-description">Undivided attention from your senior coach. Perfect for complete beginners or fast progress.</p>
-                        <ul class="package-features">
-                            <li class="package-feature-item">Dedicated 1-on-1 coach</li>
-                            <li class="package-feature-item">Maximum wave count</li>
-                            <li class="package-feature-item">Tailored pop-up coaching</li>
-                            <li class="package-feature-item">Immediate technical feedback</li>
-                        </ul>
-                        <div class="package-footer">
-                            <div class="package-price">
-                                <span class="package-price-amount">8,000 LKR</span>
-                                <span class="package-price-suffix">/ guest</span>
-                            </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='private'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Package 4: Kids Surf Lesson -->
-                <article class="package-card">
-                    <div class="package-img-wrapper">
-                        <img src="images/20713.jpg.jpeg" alt="Kids Surf Lessons Sri Lanka at Hiriketiya Beach" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>Kids Surf Lesson</span>
-                        </div>
-                        <span class="package-badge">Ages 5-12</span>
-                    </div>
-                    <div class="package-content">
-                        <h3 class="package-title">Kids Surf Lesson</h3>
-                        <div class="package-meta">
-                            <div class="package-meta-item">⏱ 1 Hour</div>
-                            <div class="package-meta-item">🧒 Ages 5-12</div>
-                        </div>
-                        <p class="package-description">Safe, gentle, 1-on-1 instruction in shallow waist-deep water for young adventurers.</p>
-                        <ul class="package-features">
-                            <li class="package-feature-item">1-on-1 dedicated instructor</li>
-                            <li class="package-feature-item">Soft safety surfboard</li>
-                            <li class="package-feature-item">Waist-deep safe zone</li>
-                            <li class="package-feature-item">Patience &amp; encouragement</li>
-                        </ul>
-                        <div class="package-footer">
-                            <div class="package-price">
-                                <span class="package-price-amount">6,000 LKR</span>
-                                <span class="package-price-suffix">/ kid</span>
-                            </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='kids'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
-                        </div>
-                    </div>
-                </article>
+                <p>Clear, transparent pricing in Sri Lankan Rupees (LKR) with surfboard, leash &amp; UV rashguard included. Choose your skill level below.</p>
             </div>
 
-            <!-- Additional Multi-Day Packages Grid -->
-            <div class="section-header text-center" style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-lg);">
-                <h3 style="font-size: 1.8rem; color: var(--color-primary);">Multi-Day Surf Courses</h3>
-                <p>Designed to take you from a complete beginner to a confident independent surfer.</p>
-            </div>
-            
-            <div class="grid-cols-3 instructors-grid" id="coursesGridContainer" style="gap: var(--spacing-lg);">
-                <!-- Multi-Day 1: 1-Day Course -->
-                <article class="package-card" style="overflow: hidden; display: flex; flex-direction: column;">
-                    <div class="package-img-wrapper">
-                        <img src="images/20702.jpg.jpeg" alt="Beginner Surf Lessons Sri Lanka 1-Day Intensive Course" class="package-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>1-Day Surf Course</span>
-                        </div>
-                        <span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">Fast-Track Pop-Up</span>
-                    </div>
-                    <div class="package-content" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <div>
-                            <h3 class="package-title">1-Day Surf Course (Double Session)</h3>
-                            <div class="package-meta" style="margin-bottom: 10px;">
-                                <div class="package-meta-item">⏱ 2 Sessions (2.5h Total)</div>
-                                <div class="package-meta-item">🌊 All Levels</div>
-                            </div>
-                            <p class="package-description" style="margin-bottom: var(--spacing-sm);">Both morning and afternoon sessions (1h 15m each) in one day. Focus on fast-tracking pop-up stability and safety.</p>
-                        </div>
-                        <div class="package-footer" style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.06);">
-                            <div class="package-price">
-                                <span class="package-price-amount">13,000 LKR</span>
-                                <span class="package-price-suffix">/ course</span>
-                            </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='oneday'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK COURSE</a>
-                        </div>
-                    </div>
-                </article>
+            <!-- 1. BEGINNER SURF LESSONS -->
+            <div class="level-category-block" id="beginner-lessons">
+                <div class="level-category-header">
+                    <span class="level-badge level-badge-beginner">Level 1 • First-Timers &amp; Beginners</span>
+                    <h3 class="level-category-title">1. Beginner Surf Lessons</h3>
+                    <p class="level-category-subtitle">Ideal if you are surfing for the first time or still learning beach safety, paddling, pop-up technique, and riding white-water waves.</p>
+                </div>
 
-                <!-- Multi-Day 2: 3-Day Course -->
-                <article class="package-card" style="overflow: hidden; display: flex; flex-direction: column;">
-                    <div class="package-img-wrapper">
-                        <img src="images/20681.jpg.jpeg" alt="3-Day Surf Course Hiriketiya Beach with Surf Instructor" class="package-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>3-Day Surf Package</span>
-                        </div>
-                        <span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">Popular 3-Day Course</span>
-                    </div>
-                    <div class="package-content" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <div>
-                            <h3 class="package-title">3-Day Surf Package</h3>
-                            <div class="package-meta" style="margin-bottom: 10px;">
-                                <div class="package-meta-item">⏱ 3 Days (1.25h/day)</div>
-                                <div class="package-meta-item">🌊 All Levels</div>
+                <div class="grid-cols-3 packages-grid" id="beginnerLessonsGrid">
+                    <!-- Beginner Private Lesson -->
+                    <article class="package-card">
+                        <div class="package-img-wrapper">
+                            <img src="images/69535.jpg.jpeg" alt="Beginner Private Surf Lesson Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback" style="display: none; height: 100%;">
+                                <span>Private Lesson</span>
                             </div>
-                            <p class="package-description" style="margin-bottom: var(--spacing-sm);">One 1h 15m session per day for 3 days. Focus on standing up consistently, paddling out, and starting turns.</p>
+                            <span class="package-badge">1-on-1 Focus</span>
                         </div>
-                        <div class="package-footer" style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.06);">
-                            <div class="package-price">
-                                <span class="package-price-amount">21,000 LKR</span>
-                                <span class="package-price-suffix">/ course</span>
+                        <div class="package-content">
+                            <h3 class="package-title">Private Lesson (1 person)</h3>
+                            <div class="package-meta">
+                                <div class="package-meta-item">⏱ 1.5 hours</div>
+                                <div class="package-meta-item">🎯 1-on-1 Coaching</div>
                             </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='threeday'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK COURSE</a>
+                            <p class="package-description">Undivided 1-on-1 attention from your coach for maximum wave count and rapid beginner confidence.</p>
+                            <ul class="package-features">
+                                <li class="package-feature-item">Dedicated 1-on-1 coach</li>
+                                <li class="package-feature-item">Softboard, leash &amp; rashguard included</li>
+                                <li class="package-feature-item">Tailored pop-up &amp; safety coaching</li>
+                            </ul>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 9,000</span>
+                                    <span class="package-price-suffix">1 person</span>
+                                </div>
+                                <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='beginner-private'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
 
-                <!-- Multi-Day 3: 5-Day Course -->
-                <article class="package-card" style="overflow: hidden; display: flex; flex-direction: column;">
-                    <div class="package-img-wrapper">
-                        <img src="images/69528.jpg.jpeg" alt="5-Day Complete Surf Coaching Package Hiriketiya Sri Lanka" class="package-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>5-Day Surf Package</span>
-                        </div>
-                        <span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">Complete Surfer</span>
-                    </div>
-                    <div class="package-content" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
-                        <div>
-                            <h3 class="package-title">5-Day Surf Package</h3>
-                            <div class="package-meta" style="margin-bottom: 10px;">
-                                <div class="package-meta-item">⏱ 5 Days (1.25h/day)</div>
-                                <div class="package-meta-item">🌊 All Levels</div>
+                    <!-- Beginner Semi-Private Lesson -->
+                    <article class="package-card" style="border: 2px solid var(--color-accent); transform: translateY(-4px);">
+                        <div class="package-img-wrapper">
+                            <img src="images/69606.jpg.jpeg" alt="Beginner Semi-Private Surf Lesson Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback" style="display: none; height: 100%;">
+                                <span>Semi-Private Lesson</span>
                             </div>
-                            <p class="package-description" style="margin-bottom: var(--spacing-sm);">Daily 1h 15m coached session for 5 days. Learn advanced pop-up, wave selection, paddling mechanics, and beach safety.</p>
+                            <span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">Best for Couples &amp; Friends</span>
                         </div>
-                        <div class="package-footer" style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.06);">
-                            <div class="package-price">
-                                <span class="package-price-amount">30,000 LKR</span>
-                                <span class="package-price-suffix">/ course</span>
+                        <div class="package-content">
+                            <h3 class="package-title">Semi-Private Lesson</h3>
+                            <div class="package-meta">
+                                <div class="package-meta-item">⏱ 1 hour 15 minutes</div>
+                                <div class="package-meta-item">👥 2 Guests per Coach</div>
                             </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='fiveday'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK COURSE</a>
+                            <p class="package-description">Designed for couples or 2 friends who want personalized coaching together in gentle waves.</p>
+                            <ul class="package-features">
+                                <li class="package-feature-item">1 coach for 2 students</li>
+                                <li class="package-feature-item">Softboard, leash &amp; rashguard included</li>
+                                <li class="package-feature-item">Shared fun &amp; individual feedback</li>
+                            </ul>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 7,000</span>
+                                    <span class="package-price-suffix">per person</span>
+                                </div>
+                                <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='beginner-semi-private'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Beginner Group Lesson -->
+                    <article class="package-card">
+                        <div class="package-img-wrapper">
+                            <img src="images/69546.jpg.jpeg" alt="Beginner Group Surf Lesson Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback" style="display: none; height: 100%;">
+                                <span>Group Lesson</span>
+                            </div>
+                            <span class="package-badge">Popular</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Group Lesson</h3>
+                            <div class="package-meta">
+                                <div class="package-meta-item">⏱ 1 hour</div>
+                                <div class="package-meta-item">🌊 Small Group</div>
+                            </div>
+                            <p class="package-description">Learn the fundamentals in a friendly, supportive small group on Hiriketiya's gentle sand-bottom break.</p>
+                            <ul class="package-features">
+                                <li class="package-feature-item">Experienced local coaches</li>
+                                <li class="package-feature-item">Softboard, leash &amp; rashguard included</li>
+                                <li class="package-feature-item">Beach theory &amp; ocean safety</li>
+                            </ul>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 5,000</span>
+                                    <span class="package-price-suffix">per person</span>
+                                </div>
+                                <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='beginner-group'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Beginner Surf Courses -->
+                <div class="courses-sub-header">
+                    <h4>Beginner Surf Courses</h4>
+                    <p>Multi-day progression packages to build strong fundamentals and independence.</p>
+                </div>
+
+                <div class="grid-cols-3 instructors-grid" id="beginnerCoursesGrid" style="gap: var(--spacing-lg);">
+                    <div class="package-card course-card">
+                        <div class="package-content">
+                            <div>
+                                <h3 class="package-title">1-Day Course</h3>
+                                <p class="package-description" style="margin-bottom: var(--spacing-xs);">Intensive 1-day beginner program focused on ocean safety, paddling, and consistent pop-ups.</p>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 14,000</span>
+                                </div>
+                                <a href="#booking" class="btn btn-outline" onclick="document.getElementById('surfPackage').value='beginner-1day'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">Book Course</a>
+                            </div>
                         </div>
                     </div>
-                </article>
+
+                    <div class="package-card course-card">
+                        <div class="package-content">
+                            <div>
+                                <h3 class="package-title">3-Day Course</h3>
+                                <p class="package-description" style="margin-bottom: var(--spacing-xs);">3-day beginner progression covering board control, paddling out, and catching waves confidently.</p>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 21,000</span>
+                                </div>
+                                <a href="#booking" class="btn btn-outline" onclick="document.getElementById('surfPackage').value='beginner-3day'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">Book Course</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card course-card">
+                        <div class="package-content">
+                            <div>
+                                <h3 class="package-title">5-Day Course</h3>
+                                <p class="package-description" style="margin-bottom: var(--spacing-xs);">Complete 5-day beginner academy from first-time surfer to riding waves independently.</p>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 32,000</span>
+                                </div>
+                                <a href="#booking" class="btn btn-outline" onclick="document.getElementById('surfPackage').value='beginner-5day'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">Book Course</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <p class="text-center" style="margin-top: var(--spacing-md); color: var(--color-text-muted); font-size: 0.95rem;">
-                🏄‍♂️ <strong>Kids Surf Lessons (Ages 5-12)</strong> available for <strong>6,000 LKR</strong> (1 hour).
-            </p>
+
+            <!-- 2. INTERMEDIATE SURF LESSONS -->
+            <div class="level-category-block level-category-block--intermediate" id="intermediate-lessons">
+                <div class="level-category-header">
+                    <span class="level-badge level-badge-intermediate">Level 2 • Green Waves &amp; Technique</span>
+                    <h3 class="level-category-title">2. Intermediate Surf Lessons</h3>
+                    <p class="level-category-subtitle">For surfers who can already pop up and want to master lineup positioning, unbroken green waves, bottom turns, and wave selection.</p>
+                </div>
+
+                <div class="grid-cols-3 packages-grid" id="intermediateLessonsGrid">
+                    <!-- Intermediate Private Lesson -->
+                    <article class="package-card">
+                        <div class="package-img-wrapper">
+                            <img src="images/20702.jpg.jpeg" alt="Intermediate Private Surf Lesson Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback" style="display: none; height: 100%;">
+                                <span>Intermediate Private</span>
+                            </div>
+                            <span class="package-badge">1-on-1 Pro Coaching</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Private Lesson (1 person)</h3>
+                            <div class="package-meta">
+                                <div class="package-meta-item">⏱ 1.5 hours</div>
+                                <div class="package-meta-item">🎯 1-on-1 Coaching</div>
+                            </div>
+                            <p class="package-description">Dedicated 1-on-1 intermediate coaching to refine turns, timing, speed generation, and wave reading.</p>
+                            <ul class="package-features">
+                                <li class="package-feature-item">Dedicated senior surf coach</li>
+                                <li class="package-feature-item">Green-wave lineup positioning</li>
+                                <li class="package-feature-item">Board &amp; equipment included</li>
+                            </ul>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 12,000</span>
+                                    <span class="package-price-suffix">1 person</span>
+                                </div>
+                                <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='intermediate-private'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Intermediate Semi-Private Lesson -->
+                    <article class="package-card" style="border: 2px solid var(--color-accent); transform: translateY(-4px);">
+                        <div class="package-img-wrapper">
+                            <img src="images/20681.jpg.jpeg" alt="Intermediate Semi-Private Surf Lesson Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback" style="display: none; height: 100%;">
+                                <span>Intermediate Semi-Private</span>
+                            </div>
+                            <span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">Best Value Duo</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Semi-Private Lesson</h3>
+                            <div class="package-meta">
+                                <div class="package-meta-item">⏱ 1.5 hours</div>
+                                <div class="package-meta-item">👥 2 Surfers per Coach</div>
+                            </div>
+                            <p class="package-description">Extended 1.5-hour session for 2 intermediate surfers working on trimming, turns, and wave selection.</p>
+                            <ul class="package-features">
+                                <li class="package-feature-item">1 coach for 2 surfers</li>
+                                <li class="package-feature-item">Real-time turn &amp; stance feedback</li>
+                                <li class="package-feature-item">Board &amp; equipment included</li>
+                            </ul>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 9,000</span>
+                                    <span class="package-price-suffix">per person</span>
+                                </div>
+                                <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='intermediate-semi-private'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Intermediate Group Lesson -->
+                    <article class="package-card">
+                        <div class="package-img-wrapper">
+                            <img src="images/69528.jpg.jpeg" alt="Intermediate Group Surf Lesson Hiriketiya" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback" style="display: none; height: 100%;">
+                                <span>Intermediate Group</span>
+                            </div>
+                            <span class="package-badge">Small Group</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Group Lesson</h3>
+                            <div class="package-meta">
+                                <div class="package-meta-item">⏱ 1 hour 15 minutes</div>
+                                <div class="package-meta-item">🌊 Green Waves</div>
+                            </div>
+                            <p class="package-description">Guided group session in the outer lineup focused on catching clean waves and improving flow.</p>
+                            <ul class="package-features">
+                                <li class="package-feature-item">Small intermediate group</li>
+                                <li class="package-feature-item">Lineup etiquette &amp; wave priority</li>
+                                <li class="package-feature-item">Board &amp; equipment included</li>
+                            </ul>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 7,000</span>
+                                    <span class="package-price-suffix">per person</span>
+                                </div>
+                                <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='intermediate-group'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Intermediate Surf Courses -->
+                <div class="courses-sub-header">
+                    <h4>Intermediate Surf Courses</h4>
+                    <p>Focused multi-day coaching to level up your wave riding and maneuvers.</p>
+                </div>
+
+                <div class="grid-cols-3 instructors-grid" id="intermediateCoursesGrid" style="gap: var(--spacing-lg);">
+                    <div class="package-card course-card">
+                        <div class="package-content">
+                            <div>
+                                <h3 class="package-title">1-Day Course</h3>
+                                <p class="package-description" style="margin-bottom: var(--spacing-xs);">Full-day intermediate coaching focused on green-wave timing, angle take-offs, and speed.</p>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 20,000</span>
+                                </div>
+                                <a href="#booking" class="btn btn-outline" onclick="document.getElementById('surfPackage').value='intermediate-1day'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">Book Course</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card course-card">
+                        <div class="package-content">
+                            <div>
+                                <h3 class="package-title">3-Day Course</h3>
+                                <p class="package-description" style="margin-bottom: var(--spacing-xs);">3-day intermediate progression refining bottom turns, cutbacks, and consistent wave selection.</p>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 27,000</span>
+                                </div>
+                                <a href="#booking" class="btn btn-outline" onclick="document.getElementById('surfPackage').value='intermediate-3day'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">Book Course</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-card course-card">
+                        <div class="package-content">
+                            <div>
+                                <h3 class="package-title">5-Day Course</h3>
+                                <p class="package-description" style="margin-bottom: var(--spacing-xs);">5-day intermediate surf training to build style, flow, and confidence across changing conditions.</p>
+                            </div>
+                            <div class="package-footer">
+                                <div class="package-price">
+                                    <span class="package-price-amount">LKR 25,000</span>
+                                </div>
+                                <a href="#booking" class="btn btn-outline" onclick="document.getElementById('surfPackage').value='intermediate-5day'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">Book Course</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1014,17 +1103,17 @@
                 <!-- FAQ 5 -->
                 <div class="faq-card">
                     <h3 class="faq-question">👥 Can couples or friends take semi-private surf lessons together?</h3>
-                    <p class="faq-answer">Yes! Semi-private lessons (6,000 LKR per person) are specially designed for couples or two friends who want to learn together with 1 dedicated private coach.</p>
+                    <p class="faq-answer">Yes! Semi-private lessons (LKR 7,000 per person for Beginners, LKR 9,000 per person for Intermediate) are specially designed for couples or two friends who want to learn together with 1 dedicated private coach.</p>
                 </div>
                 <!-- FAQ 6 -->
                 <div class="faq-card">
                     <h3 class="faq-question">🎯 What are the benefits of 1-on-1 private surf coaching?</h3>
-                    <p class="faq-answer">Private lessons (8,000 LKR) give you 100% undivided attention from a senior local coach. You get individualized technique correction, maximum wave count, and faster progression.</p>
+                    <p class="faq-answer">Private lessons (LKR 9,000 for Beginners, LKR 12,000 for Intermediate, 1.5 hours) give you 100% undivided attention from a senior local coach for maximum wave count and faster progression.</p>
                 </div>
                 <!-- FAQ 7 -->
                 <div class="faq-card">
-                    <h3 class="faq-question">🧒 Do you offer kids and family surf lessons in Sri Lanka?</h3>
-                    <p class="faq-answer">Yes! We love teaching kids (ages 5-12) and families. Kids lessons (6,000 LKR) are conducted in shallow waist-deep water with soft safety surfboards and dedicated 1-on-1 coach supervision.</p>
+                    <h3 class="faq-question">🧒 Do you offer beginner and intermediate surf courses?</h3>
+                    <p class="faq-answer">Yes! We offer 1-Day, 3-Day, and 5-Day courses for both Beginner (LKR 14,000 / 21,000 / 32,000) and Intermediate (LKR 20,000 / 27,000 / 25,000) surfers, with all surfboards and gear included.</p>
                 </div>
                 <!-- FAQ 8 -->
                 <div class="faq-card">
@@ -1087,7 +1176,7 @@
                         <h4 class="live-calc-header">Live Quote Calculator</h4>
                         <div class="live-calc-row">
                             <span>Package:</span>
-                            <span id="calcPackageName">Group Surf Lesson</span>
+                            <span id="calcPackageName">Beginner – Group Lesson</span>
                         </div>
                         <div class="live-calc-row">
                             <span>Rate:</span>
@@ -1148,15 +1237,24 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="surfPackage">Surf Package / Level</label>
+                            <label for="surfPackage">Surf Lesson / Course</label>
                             <select id="surfPackage" class="form-control">
-                                <option value="group" selected>Group Surf Lesson - 5,000 LKR</option>
-                                <option value="semi-private">Semi-Private Lesson - 6,000 LKR</option>
-                                <option value="private">Private Surf Lesson - 8,000 LKR</option>
-                                <option value="kids">Kids Surf Lesson - 6,000 LKR</option>
-                                <option value="oneday">1-Day Surf Course - 13,000 LKR</option>
-                                <option value="threeday">3-Day Surf Package - 21,000 LKR</option>
-                                <option value="fiveday">5-Day Surf Package - 30,000 LKR</option>
+                                <optgroup label="1. Beginner Surf Lessons &amp; Courses">
+                                    <option value="beginner-private">Beginner – Private Lesson (1 person, 1.5h) - LKR 9,000</option>
+                                    <option value="beginner-semi-private">Beginner – Semi-Private Lesson (1h 15m) - LKR 7,000 / person</option>
+                                    <option value="beginner-group" selected>Beginner – Group Lesson (1h) - LKR 5,000 / person</option>
+                                    <option value="beginner-1day">Beginner – 1-Day Course - LKR 14,000</option>
+                                    <option value="beginner-3day">Beginner – 3-Day Course - LKR 21,000</option>
+                                    <option value="beginner-5day">Beginner – 5-Day Course - LKR 32,000</option>
+                                </optgroup>
+                                <optgroup label="2. Intermediate Surf Lessons &amp; Courses">
+                                    <option value="intermediate-private">Intermediate – Private Lesson (1 person, 1.5h) - LKR 12,000</option>
+                                    <option value="intermediate-semi-private">Intermediate – Semi-Private Lesson (1.5h) - LKR 9,000 / person</option>
+                                    <option value="intermediate-group">Intermediate – Group Lesson (1h 15m) - LKR 7,000 / person</option>
+                                    <option value="intermediate-1day">Intermediate – 1-Day Course - LKR 20,000</option>
+                                    <option value="intermediate-3day">Intermediate – 3-Day Course - LKR 27,000</option>
+                                    <option value="intermediate-5day">Intermediate – 5-Day Course - LKR 25,000</option>
+                                </optgroup>
                             </select>
                         </div>
 

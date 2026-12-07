@@ -7,19 +7,24 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Configuration & Constants (Real LKR Pricing Confirmed by Kasun) ---
     const PRICING = {
-        'group': { name: 'Group Surf Lesson', price: 5000, duration: '1 Hour 15 Mins' },
-        'semi-private': { name: 'Semi-Private Lesson', price: 6000, duration: '1 Hour 15 Mins' },
-        'private': { name: 'Private Surf Lesson', price: 8000, duration: '1 Hour 15 Mins' },
-        'kids': { name: 'Kids Surf Lesson (Ages 5-12)', price: 6000, duration: '1 Hour' },
-        'oneday': { name: '1-Day Surf Course (Double Session)', price: 13000, duration: '2.5 Hours Total' },
-        'threeday': { name: '3-Day Surf Package', price: 21000, duration: '3 Days (1.25h/day)' },
-        'fiveday': { name: '5-Day Surf Package', price: 30000, duration: '5 Days (1.25h/day)' }
+        'beginner-private': { category: 'beginner', type: 'lesson', name: 'Beginner – Private Lesson (1 person)', shortName: 'Private Lesson (1 person)', price: 9000, duration: '1.5 hours', suffix: '1 person' },
+        'beginner-semi-private': { category: 'beginner', type: 'lesson', name: 'Beginner – Semi-Private Lesson', shortName: 'Semi-Private Lesson', price: 7000, duration: '1 hour 15 minutes', suffix: 'per person' },
+        'beginner-group': { category: 'beginner', type: 'lesson', name: 'Beginner – Group Lesson', shortName: 'Group Lesson', price: 5000, duration: '1 hour', suffix: 'per person' },
+        'beginner-1day': { category: 'beginner', type: 'course', name: 'Beginner – 1-Day Course', shortName: '1-Day Course', price: 14000, duration: '1 Day' },
+        'beginner-3day': { category: 'beginner', type: 'course', name: 'Beginner – 3-Day Course', shortName: '3-Day Course', price: 21000, duration: '3 Days' },
+        'beginner-5day': { category: 'beginner', type: 'course', name: 'Beginner – 5-Day Course', shortName: '5-Day Course', price: 32000, duration: '5 Days' },
+        'intermediate-private': { category: 'intermediate', type: 'lesson', name: 'Intermediate – Private Lesson (1 person)', shortName: 'Private Lesson (1 person)', price: 12000, duration: '1.5 hours', suffix: '1 person' },
+        'intermediate-semi-private': { category: 'intermediate', type: 'lesson', name: 'Intermediate – Semi-Private Lesson', shortName: 'Semi-Private Lesson', price: 9000, duration: '1.5 hours', suffix: 'per person' },
+        'intermediate-group': { category: 'intermediate', type: 'lesson', name: 'Intermediate – Group Lesson', shortName: 'Group Lesson', price: 7000, duration: '1 hour 15 minutes', suffix: 'per person' },
+        'intermediate-1day': { category: 'intermediate', type: 'course', name: 'Intermediate – 1-Day Course', shortName: '1-Day Course', price: 20000, duration: '1 Day' },
+        'intermediate-3day': { category: 'intermediate', type: 'course', name: 'Intermediate – 3-Day Course', shortName: '3-Day Course', price: 27000, duration: '3 Days' },
+        'intermediate-5day': { category: 'intermediate', type: 'course', name: 'Intermediate – 5-Day Course', shortName: '5-Day Course', price: 25000, duration: '5 Days' }
     };
 
-    // Load packages — start with defaults, Firestore will overwrite via listener
+    // Load packages — start with defaults, Firestore will overwrite via listener only if categorized schema is present
     let packagesData = PRICING;
     const _lsPkg = localStorage.getItem('hiri_surf_packages');
-    if (_lsPkg) { try { const p = JSON.parse(_lsPkg); if (p && p['group']) packagesData = p; } catch(e){} }
+    if (_lsPkg) { try { const p = JSON.parse(_lsPkg); if (p && p['beginner-private'] && p['intermediate-private']) packagesData = p; } catch(e){} }
 
     const DEFAULT_CALC_SETTINGS = {
         groupDiscountSize: 4,
@@ -430,9 +435,9 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 2, question: "🎒 What should I bring to my surf lesson?", answer: "Just bring swimwear, a beach towel, and reef-safe sunscreen! We provide all equipment: beginner soft-top surfboards, safety leashes, and UV rashguards at no extra cost." },
         { id: 3, question: "🌅 What is the best time of day for surf lessons in Hiriketiya?", answer: "Early morning (6:30 AM – 9:30 AM) and late afternoon (4:00 PM – 6:00 PM) are best. These times feature lighter offshore winds, cleaner peeling waves, and cooler tropical temperatures." },
         { id: 4, question: "🏊‍♂️ Do I need to be a strong swimmer to take beginner surf lessons?", answer: "No advanced swimming skills are required for beginner lessons. We stay in waist-deep water where you can easily stand on the soft sandbar, and your instructor stays right beside you at all times." },
-        { id: 5, question: "👥 Can couples or friends take semi-private surf lessons together?", answer: "Yes! Semi-private lessons (6,000 LKR per person) are specially designed for couples or two friends who want to learn together with 1 dedicated private coach." },
-        { id: 6, question: "🎯 What are the benefits of 1-on-1 private surf coaching?", answer: "Private lessons (8,000 LKR) give you 100% undivided attention from a senior local coach. You get individualized technique correction, maximum wave count, and faster progression." },
-        { id: 7, question: "🧒 Do you offer kids and family surf lessons in Sri Lanka?", answer: "Yes! We love teaching kids (ages 5-12) and families. Kids lessons (6,000 LKR) are conducted in shallow waist-deep water with soft safety surfboards and dedicated 1-on-1 coach supervision." },
+        { id: 5, question: "👥 Can couples or friends take semi-private surf lessons together?", answer: "Yes! Semi-private lessons (LKR 7,000 per person for Beginners, LKR 9,000 per person for Intermediate) are specially designed for couples or two friends who want to learn together with 1 dedicated private coach." },
+        { id: 6, question: "🎯 What are the benefits of 1-on-1 private surf coaching?", answer: "Private lessons (LKR 9,000 for Beginners, LKR 12,000 for Intermediate, 1.5 hours) give you 100% undivided attention from a senior local coach for maximum wave count and faster progression." },
+        { id: 7, question: "🧒 Do you offer beginner and intermediate surf courses?", answer: "Yes! We offer 1-Day, 3-Day, and 5-Day courses for both Beginner (LKR 14,000 / 21,000 / 32,000) and Intermediate (LKR 20,000 / 27,000 / 25,000) surfers, with all surfboards and gear included." },
         { id: 8, question: "📱 How do I book a surf lesson at Hiri Surf School?", answer: "Booking is quick and instant! Message us directly on WhatsApp at +94 76 932 7173 or submit the booking form on this website to confirm your session." }
     ];
     let faqsData = JSON.parse(localStorage.getItem('hiri_faqs'));
@@ -1024,149 +1029,177 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 7. Dynamic Packages Rendering Function ---
     const renderPackages = () => {
-        const packagesGridContainer = document.getElementById('packagesGridContainer');
-        const coursesGridContainer = document.getElementById('coursesGridContainer');
-        
-        if (!packagesGridContainer || !coursesGridContainer) return;
-        
-        const meta = {
-            'group': { img: 'images/69546.jpg.jpeg', badge: 'Popular', desc: 'Have fun learning to surf together in a friendly, supportive small group environment.', features: ['Softboard & leash included', 'Local experienced coaches', 'UV Rashguard included', 'Beach theory & ocean safety'] },
-            'semi-private': { img: 'images/69606.jpg.jpeg', badge: 'Best for Couples & Friends', desc: 'Designed specifically for couples or 2 friends who want dedicated coach focus together.', features: ['1 Coach for 2 students', 'Shared surf fun together', 'All surf gear included', 'Personalized wave selection'] },
-            'private': { img: 'images/69535.jpg.jpeg', badge: '1-on-1 Focus', desc: 'Undivided attention from your senior coach. Perfect for complete beginners or fast progress.', features: ['Dedicated 1-on-1 coach', 'Maximum wave count', 'Tailored pop-up coaching', 'Immediate technical feedback'] },
-            'kids': { img: 'images/20713.jpg.jpeg', badge: 'Ages 5-12', desc: 'Safe, gentle, 1-on-1 instruction in shallow waist-deep water for young adventurers.', features: ['1-on-1 dedicated instructor', 'Soft safety surfboard', 'Waist-deep safe zone', 'Patience & encouragement'] }
+        const beginnerLessonsGrid = document.getElementById('beginnerLessonsGrid');
+        const beginnerCoursesGrid = document.getElementById('beginnerCoursesGrid');
+        const intermediateLessonsGrid = document.getElementById('intermediateLessonsGrid');
+        const intermediateCoursesGrid = document.getElementById('intermediateCoursesGrid');
+
+        const lessonMeta = {
+            'beginner-private': {
+                img: 'images/69535.jpg.jpeg',
+                badge: '1-on-1 Focus',
+                metaTag: '🎯 1-on-1 Coaching',
+                desc: 'Undivided 1-on-1 attention from your coach for maximum wave count and rapid beginner confidence.',
+                features: ['Dedicated 1-on-1 coach', 'Softboard, leash & rashguard included', 'Tailored pop-up & safety coaching']
+            },
+            'beginner-semi-private': {
+                img: 'images/69606.jpg.jpeg',
+                badge: 'Best for Couples & Friends',
+                badgeStyle: 'background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;',
+                cardStyle: 'border: 2px solid var(--color-accent); transform: translateY(-4px);',
+                metaTag: '👥 2 Guests per Coach',
+                desc: 'Designed for couples or 2 friends who want personalized coaching together in gentle waves.',
+                features: ['1 coach for 2 students', 'Softboard, leash & rashguard included', 'Shared fun & individual feedback']
+            },
+            'beginner-group': {
+                img: 'images/69546.jpg.jpeg',
+                badge: 'Popular',
+                metaTag: '🌊 Small Group',
+                desc: "Learn the fundamentals in a friendly, supportive small group on Hiriketiya's gentle sand-bottom break.",
+                features: ['Experienced local coaches', 'Softboard, leash & rashguard included', 'Beach theory & ocean safety']
+            },
+            'intermediate-private': {
+                img: 'images/20702.jpg.jpeg',
+                badge: '1-on-1 Pro Coaching',
+                metaTag: '🎯 1-on-1 Coaching',
+                desc: 'Dedicated 1-on-1 intermediate coaching to refine turns, timing, speed generation, and wave reading.',
+                features: ['Dedicated senior surf coach', 'Green-wave lineup positioning', 'Board & equipment included']
+            },
+            'intermediate-semi-private': {
+                img: 'images/20681.jpg.jpeg',
+                badge: 'Best Value Duo',
+                badgeStyle: 'background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;',
+                cardStyle: 'border: 2px solid var(--color-accent); transform: translateY(-4px);',
+                metaTag: '👥 2 Surfers per Coach',
+                desc: 'Extended 1.5-hour session for 2 intermediate surfers working on trimming, turns, and wave selection.',
+                features: ['1 coach for 2 surfers', 'Real-time turn & stance feedback', 'Board & equipment included']
+            },
+            'intermediate-group': {
+                img: 'images/69528.jpg.jpeg',
+                badge: 'Small Group',
+                metaTag: '🌊 Green Waves',
+                desc: 'Guided group session in the outer lineup focused on catching clean waves and improving flow.',
+                features: ['Small intermediate group', 'Lineup etiquette & wave priority', 'Board & equipment included']
+            }
         };
 
-        // Render Core Packages + Any Custom Added Packages
-        let coreHtml = '';
-        const coreKeys = ['group', 'semi-private', 'private', 'kids'];
-        const courseKeys = ['oneday', 'threeday', 'fiveday'];
-        const customKeys = Object.keys(packagesData).filter(k => !coreKeys.includes(k) && !courseKeys.includes(k));
-        const allCardKeys = [...coreKeys, ...customKeys];
+        const courseDescs = {
+            'beginner-1day': 'Intensive 1-day beginner program focused on ocean safety, paddling, and consistent pop-ups.',
+            'beginner-3day': '3-day beginner progression covering board control, paddling out, and catching waves confidently.',
+            'beginner-5day': 'Complete 5-day beginner academy from first-time surfer to riding waves independently.',
+            'intermediate-1day': 'Full-day intermediate coaching focused on green-wave timing, angle take-offs, and speed.',
+            'intermediate-3day': '3-day intermediate progression refining bottom turns, cutbacks, and consistent wave selection.',
+            'intermediate-5day': '5-day intermediate surf training to build style, flow, and confidence across changing conditions.'
+        };
 
-        allCardKeys.forEach(key => {
+        const buildLessonCards = (keys) => keys.map(key => {
             const pkg = packagesData[key] || PRICING[key];
-            if (!pkg) return;
-            const m = meta[key] || {};
-
-            const pkgImg = (pkg.img !== undefined && pkg.img !== null) ? pkg.img : (m.img || '');
-            const pkgBadge = pkg.badge || m.badge || '';
-            const pkgDesc = pkg.desc || m.desc || 'Comprehensive surf coaching with dedicated instructor, safety equipment, and board included.';
-            const pkgFeatures = m.features || ['Softboard & leash included', 'Local experienced coaches', 'UV Rashguard included', 'Beach theory & ocean safety'];
-            const cardStyle = '';
-            const badgeStyle = pkgBadge ? '' : 'display: none;';
-            const suffix = '/ guest';
-            const hasImg = !!pkgImg;
-
-            coreHtml += `
-                <article class="package-card" style="${cardStyle}">
+            if (!pkg) return '';
+            const m = lessonMeta[key] || {};
+            const title = pkg.shortName || pkg.name;
+            const badgeStyle = m.badgeStyle || (m.badge ? '' : 'display: none;');
+            return `
+                <article class="package-card" style="${m.cardStyle || ''}">
                     <div class="package-img-wrapper">
-                        ${hasImg ? `
-                        <img src="${pkgImg}" alt="${pkg.name}" class="package-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <img src="${pkg.img || m.img || 'images/69546.jpg.jpeg'}" alt="${pkg.name}" class="package-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>${pkg.name}</span>
-                        </div>` : `
-                        <div class="img-fallback" style="height: 100%; min-height: 160px;">
-                            <span>${pkg.name}</span>
-                        </div>`}
-                        <span class="package-badge" style="${badgeStyle}">${pkgBadge}</span>
+                            <span>${title}</span>
+                        </div>
+                        <span class="package-badge" style="${badgeStyle}">${pkg.badge || m.badge || ''}</span>
                     </div>
                     <div class="package-content">
-                        <h3 class="package-title">${pkg.name}</h3>
+                        <h3 class="package-title">${title}</h3>
                         <div class="package-meta">
-                            <div class="package-meta-item">⏱ ${pkg.duration || '1 Hour 15 Mins'}</div>
-                            <div class="package-meta-item">🌊 ${key === 'kids' ? 'Ages 5-12' : 'All Levels'}</div>
+                            <div class="package-meta-item">⏱ ${pkg.duration || '1.5 hours'}</div>
+                            <div class="package-meta-item">${m.metaTag || '🏄‍♂️ Surf Coaching'}</div>
                         </div>
-                        <p class="package-description">${pkgDesc}</p>
+                        <p class="package-description">${pkg.desc || m.desc || ''}</p>
                         <ul class="package-features">
-                            ${pkgFeatures.map(f => `<li class="package-feature-item">${f}</li>`).join('')}
+                            ${(m.features || ['Board & equipment included', 'Local experienced coaches']).map(f => `<li class="package-feature-item">${f}</li>`).join('')}
                         </ul>
                         <div class="package-footer">
                             <div class="package-price">
-                                <span class="package-price-amount">${Number(pkg.price).toLocaleString()} LKR</span>
-                                <span class="package-price-suffix">${suffix}</span>
+                                <span class="package-price-amount">LKR ${Number(pkg.price).toLocaleString()}</span>
+                                <span class="package-price-suffix">${pkg.suffix || 'per person'}</span>
                             </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" onclick="document.getElementById('surfPackage').value='${key}'; document.getElementById('surfPackage').dispatchEvent(new Event('change'));">BOOK NOW</a>
+                            <a href="#booking" class="btn btn-primary package-book-btn" data-package="${key}">BOOK NOW</a>
                         </div>
                     </div>
                 </article>
             `;
-        });
-        packagesGridContainer.innerHTML = coreHtml;
+        }).join('');
 
-        // Render Multi-day courses
-        let coursesHtml = '';
-        const courseMeta = {
-            'oneday': { img: 'images/20702.jpg.jpeg', badge: 'Fast-Track Pop-Up' },
-            'threeday': { img: 'images/20681.jpg.jpeg', badge: 'Popular 3-Day Course' },
-            'fiveday': { img: 'images/69528.jpg.jpeg', badge: 'Complete Surfer' }
-        };
-
-        courseKeys.forEach(key => {
+        const buildCourseCards = (keys) => keys.map(key => {
             const pkg = packagesData[key] || PRICING[key];
-            if (!pkg) return;
-            const cMeta = courseMeta[key] || {};
-            const pkgImg = (pkg.img !== undefined && pkg.img !== null) ? pkg.img : (cMeta.img || '');
-            const pkgBadge = pkg.badge || cMeta.badge || '';
-            const hasImg = !!pkgImg;
-
-            let defaultDesc = '';
-            if (key === 'oneday') defaultDesc = 'Both morning and afternoon sessions in one day. Focus on fast-tracking pop-up stability and safety.';
-            else if (key === 'threeday') defaultDesc = 'One 1h 15m session per day for 3 days. Focus on standing up consistently, paddling out, and starting turns.';
-            else defaultDesc = 'Daily 1h 15m coached session for 5 days. Learn advanced pop-up, wave selection, and independent surfing.';
-
-            const desc = pkg.desc || defaultDesc;
-
-            coursesHtml += `
-                <article class="package-card" style="overflow: hidden; display: flex; flex-direction: column;">
-                    <div class="package-img-wrapper">
-                        ${hasImg ? `
-                        <img src="${pkgImg}" alt="${pkg.name}" class="package-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="img-fallback" style="display: none; height: 100%;">
-                            <span>${pkg.name}</span>
-                        </div>` : `
-                        <div class="img-fallback" style="height: 100%; min-height: 180px;">
-                            <span>${pkg.name}</span>
-                        </div>`}
-                        ${pkgBadge ? `<span class="package-badge" style="background: linear-gradient(135deg, #f4d03f 0%, #ee964b 100%); color: #031b33;">${pkgBadge}</span>` : ''}
-                    </div>
-                    <div class="package-content" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
+            if (!pkg) return '';
+            const title = pkg.shortName || pkg.name;
+            const desc = pkg.desc || courseDescs[key] || '';
+            return `
+                <div class="package-card course-card">
+                    <div class="package-content">
                         <div>
-                            <h3 class="package-title">${pkg.name}</h3>
-                            <div class="package-meta" style="margin-bottom: 10px;">
-                                <div class="package-meta-item">⏱ ${pkg.duration || (key === 'oneday' ? '2 Sessions' : (key === 'threeday' ? '3 Days' : '5 Days'))}</div>
-                                <div class="package-meta-item">🌊 All Levels</div>
-                            </div>
-                            <p class="package-description" style="margin-bottom: var(--spacing-sm);">${desc}</p>
+                            <h3 class="package-title">${title}</h3>
+                            <p class="package-description" style="margin-bottom: var(--spacing-xs);">${desc}</p>
                         </div>
-                        <div class="package-footer" style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.06);">
+                        <div class="package-footer">
                             <div class="package-price">
-                                <span class="package-price-amount">${Number(pkg.price).toLocaleString()} LKR</span>
-                                <span class="package-price-suffix">/ course</span>
+                                <span class="package-price-amount">LKR ${Number(pkg.price).toLocaleString()}</span>
                             </div>
-                            <a href="#booking" class="btn btn-primary package-book-btn" data-package="${key}">BOOK COURSE</a>
+                            <a href="#booking" class="btn btn-outline" data-package="${key}">Book Course</a>
                         </div>
                     </div>
-                </article>
+                </div>
             `;
-        });
-        coursesGridContainer.innerHTML = coursesHtml;
+        }).join('');
 
-        // Synchronize package dropdown select options
+        if (beginnerLessonsGrid) {
+            beginnerLessonsGrid.innerHTML = buildLessonCards(['beginner-private', 'beginner-semi-private', 'beginner-group']);
+        }
+        if (beginnerCoursesGrid) {
+            beginnerCoursesGrid.innerHTML = buildCourseCards(['beginner-1day', 'beginner-3day', 'beginner-5day']);
+        }
+        if (intermediateLessonsGrid) {
+            intermediateLessonsGrid.innerHTML = buildLessonCards(['intermediate-private', 'intermediate-semi-private', 'intermediate-group']);
+        }
+        if (intermediateCoursesGrid) {
+            intermediateCoursesGrid.innerHTML = buildCourseCards(['intermediate-1day', 'intermediate-3day', 'intermediate-5day']);
+        }
+
+        // Synchronize package dropdown select options with Beginner & Intermediate optgroups
         if (packageSelect) {
             const currentVal = packageSelect.value;
-            packageSelect.innerHTML = Object.entries(packagesData).map(([key, pkg]) => `
-                <option value="${key}">${pkg.name} (${Number(pkg.price).toLocaleString()} LKR)</option>
-            `).join('');
+            const beginnerKeys = ['beginner-private', 'beginner-semi-private', 'beginner-group', 'beginner-1day', 'beginner-3day', 'beginner-5day'];
+            const intermediateKeys = ['intermediate-private', 'intermediate-semi-private', 'intermediate-group', 'intermediate-1day', 'intermediate-3day', 'intermediate-5day'];
+            const renderOptions = (keys) => keys
+                .filter(k => packagesData[k])
+                .map(k => {
+                    const pkg = packagesData[k];
+                    const suffixLabel = pkg.suffix === 'per person' ? ' / person' : '';
+                    return `<option value="${k}">${pkg.name} - LKR ${Number(pkg.price).toLocaleString()}${suffixLabel}</option>`;
+                }).join('');
+
+            packageSelect.innerHTML = `
+                <optgroup label="1. Beginner Surf Lessons &amp; Courses">
+                    ${renderOptions(beginnerKeys)}
+                </optgroup>
+                <optgroup label="2. Intermediate Surf Lessons &amp; Courses">
+                    ${renderOptions(intermediateKeys)}
+                </optgroup>
+            `;
             if (packagesData[currentVal]) packageSelect.value = currentVal;
+            else if (packagesData['beginner-group']) packageSelect.value = 'beginner-group';
             else if (Object.keys(packagesData).length > 0) packageSelect.value = Object.keys(packagesData)[0];
+            updateCalculator();
         }
 
         // Re-attach select triggers on Book buttons inside the generated cards
         document.querySelectorAll('[data-package]').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', () => {
                 const pKey = btn.getAttribute('data-package');
-                packageSelect.value = pKey;
-                packageSelect.dispatchEvent(new Event('change'));
+                if (packageSelect && packagesData[pKey]) {
+                    packageSelect.value = pKey;
+                    packageSelect.dispatchEvent(new Event('change'));
+                }
             });
         });
     };
@@ -1956,7 +1989,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'hiri_surf_packages') {
                 try {
                     const updated = JSON.parse(e.newValue);
-                    if (updated && typeof updated === 'object') {
+                    if (updated && typeof updated === 'object' && updated['beginner-private'] && updated['intermediate-private']) {
                         packagesData = updated;
                         renderPackages();
                         if (typeof renderPricingCards === 'function') renderPricingCards();
@@ -2031,9 +2064,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!db) return;
         db.collection('siteData').doc('packages').onSnapshot(doc => {
             if (doc && doc.exists && doc.data() && doc.data().data) {
-                packagesData = doc.data().data;
-                localStorage.setItem('hiri_surf_packages', JSON.stringify(packagesData));
-                renderPackages();
+                const remoteData = doc.data().data;
+                if (remoteData['beginner-private'] && remoteData['intermediate-private']) {
+                    packagesData = remoteData;
+                    localStorage.setItem('hiri_surf_packages', JSON.stringify(packagesData));
+                    renderPackages();
+                }
             }
         }, err => {
             console.warn('Firestore packages listener notice:', err);

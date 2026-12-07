@@ -827,6 +827,121 @@ img {
     box-shadow: 0 5px 15px rgba(244, 211, 94, 0.5) !important;
 }
 
+/* --- Categorized Level Blocks (Beginner & Intermediate) --- */
+.level-category-block {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 30px rgba(3, 27, 51, 0.05);
+}
+
+.level-category-block--intermediate {
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    border-color: #bae6fd;
+}
+
+.level-category-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid #edf2f7;
+}
+
+.level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+.level-badge-beginner {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.level-badge-intermediate {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.level-category-title {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    margin-bottom: 0.35rem;
+}
+
+.level-category-subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.98rem;
+    max-width: 640px;
+    margin: 0;
+}
+
+.courses-sub-header {
+    text-align: center;
+    margin-top: 2.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.courses-sub-header h4 {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+}
+
+.courses-sub-header p {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.course-card {
+    border: 1px solid #cbd5e0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(3, 27, 51, 0.04);
+}
+
+.course-card .package-content {
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.course-card .package-price {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.course-card .package-price-amount {
+    font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .level-category-block {
+        padding: 1.25rem;
+    }
+
+    .level-category-title {
+        font-size: 1.45rem;
+    }
+}
+
 /* --- Rentals & Guiding Section --- */
 .rentals-guiding {
     background-color: #ffffff;
