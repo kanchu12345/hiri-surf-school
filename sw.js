@@ -1,12 +1,12 @@
-const CACHE_NAME = 'hiri-surf-v4.2';
+const CACHE_NAME = 'hiri-surf-v4.3';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './location.html',
   './surf-guide.html',
-  './style.css?v=4.2',
-  './app.js?v=4.2',
-  './live-editor.js?v=4.2',
+  './style.css?v=4.3',
+  './app.js?v=4.3',
+  './live-editor.js?v=4.3',
   './manifest.json',
   './images/wave-icon.png',
   './images/favicon.png'

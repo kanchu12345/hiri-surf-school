@@ -102,7 +102,6 @@
                         el.style.display = '';
                     }
                 } else {
-                    // Background image (e.g., .hero-slide)
                     const desired = `url("${srcVal}")`;
                     if (el.style.backgroundImage !== desired) {
                         el.style.backgroundImage = desired;
@@ -110,6 +109,20 @@
                 }
             } catch (e) {}
         });
+
+        // Apply placeholder overrides
+        if (pageData.placeholders) {
+            Object.entries(pageData.placeholders).forEach(([selector, phVal]) => {
+                try {
+                    const el = document.querySelector(selector);
+                    if (el && !el.closest('#hle-toolbar, #hle-modal, #hle-pin-modal')) {
+                        if (el.getAttribute('placeholder') !== phVal) {
+                            el.setAttribute('placeholder', phVal);
+                        }
+                    }
+                } catch (e) {}
+            });
+        }
     }
 
     // Listen to Firestore real-time updates for all visitors
@@ -187,22 +200,22 @@
         const style = document.createElement('style');
         style.id = 'hle-styles';
         style.textContent = `
-            body.hle-active { padding-top: 62px !important; }
+            body.hle-active { padding-top: 56px !important; }
             #hle-toolbar {
                 position: fixed; top: 0; left: 0; right: 0; z-index: 999999;
                 background: linear-gradient(90deg, #0b132b 0%, #162447 100%);
                 color: #f8fafc; border-bottom: 2px solid #38bdf8;
-                padding: 8px 16px; display: flex; align-items: center; justify-content: space-between;
-                gap: 10px; flex-wrap: wrap; font-family: 'Inter', system-ui, sans-serif;
+                padding: 7px 14px; display: flex; align-items: center; justify-content: space-between;
+                gap: 8px; flex-wrap: wrap; font-family: 'Inter', system-ui, sans-serif;
                 box-shadow: 0 6px 24px rgba(0,0,0,0.45);
             }
-            .hle-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; color: #f59e0b; }
-            .hle-badge { background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-            .hle-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+            .hle-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; color: #f59e0b; white-space: nowrap; }
+            .hle-badge { background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+            .hle-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
             .hle-btn {
-                border: none; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
-                cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
-                font-family: inherit; text-decoration: none;
+                border: none; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+                cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s;
+                font-family: inherit; text-decoration: none; white-space: nowrap;
             }
             .hle-btn-primary { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; }
             .hle-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
@@ -308,7 +321,8 @@
             'h1', 'h2', 'h3', 'h4', 'h5', 'p', 'li', 'blockquote',
             '.hero-tagline', '.showcase-tag', '.level-badge', '.package-badge',
             '.package-meta-item', '.package-price-amount', '.package-price-suffix',
-            '.instructor-name', '.instructor-role', '.btn', '.nav-link',
+            '.instructor-name', '.instructor-role', '.instructor-bio', '.instructor-badge',
+            '.btn', '.nav-link', '.nav-links a', '.logo-text',
             '.footer-title', '.stat-number', '.stat-label', 'label'
         ].join(',');
 
@@ -319,9 +333,14 @@
             el.setAttribute('data-hle-editable', 'text');
         });
 
-        document.querySelectorAll('img, .hero-slide').forEach((el) => {
+        document.querySelectorAll('img, .hero-slide, .instructor-img, .gallery-slide img').forEach((el) => {
             if (el.closest('#hle-toolbar, #hle-modal, #hle-pin-modal')) return;
             el.setAttribute('data-hle-editable', 'image');
+        });
+
+        document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+            if (el.closest('#hle-toolbar, #hle-modal, #hle-pin-modal, #userReviewModal, #reviewSuccessModal')) return;
+            el.setAttribute('data-hle-editable', 'placeholder');
         });
     }
 
@@ -338,15 +357,16 @@
             </div>
             <div class="hle-actions">
                 <select id="hle-page-select" class="hle-select" title="Switch Page to Edit">
-                    <option value="index.html?liveEdit=true" ${currentPage === 'index' ? 'selected' : ''}>🏠 Home Page</option>
-                    <option value="location.html?liveEdit=true" ${currentPage === 'location' ? 'selected' : ''}>📍 Location Page</option>
-                    <option value="surf-guide.html?liveEdit=true" ${currentPage === 'surf-guide' ? 'selected' : ''}>📖 Surf Guide Page</option>
+                    <option value="index.html?liveEdit=true" ${currentPage === 'index' ? 'selected' : ''}>🏠 Home</option>
+                    <option value="location.html?liveEdit=true" ${currentPage === 'location' ? 'selected' : ''}>📍 Location</option>
+                    <option value="surf-guide.html?liveEdit=true" ${currentPage === 'surf-guide' ? 'selected' : ''}>📖 Surf Guide</option>
                 </select>
-                <button type="button" class="hle-btn hle-btn-outline active" id="hle-toggle-preview">👁️ Preview</button>
+                ${currentPage === 'index' ? '<button type="button" class="hle-btn hle-btn-outline" id="hle-hero-bg-btn" title="Change active Hero background photo">🖼️ Hero BG</button>' : ''}
+                <button type="button" class="hle-btn hle-btn-outline" id="hle-toggle-preview">👁️ Preview</button>
                 <button type="button" class="hle-btn hle-btn-outline" id="hle-undo-btn">↩️ Undo</button>
-                <button type="button" class="hle-btn hle-btn-danger" id="hle-reset-page-btn">🗑️ Reset Page</button>
-                <button type="button" class="hle-btn hle-btn-primary" id="hle-save-btn">💾 Save & Publish Live</button>
-                <a href="admin.html" class="hle-btn hle-btn-outline">⚙️ Admin Panel</a>
+                <button type="button" class="hle-btn hle-btn-danger" id="hle-reset-page-btn">🗑️ Reset</button>
+                <button type="button" class="hle-btn hle-btn-primary" id="hle-save-btn">💾 Save &amp; Publish</button>
+                <a href="admin.html" class="hle-btn hle-btn-outline">⚙️ Admin</a>
                 <button type="button" class="hle-btn hle-btn-outline" id="hle-exit-btn">✕ Exit</button>
             </div>
         `;
@@ -407,7 +427,7 @@
         previewBtn.addEventListener('click', () => {
             isPreviewMode = !isPreviewMode;
             document.body.classList.toggle('hle-preview', isPreviewMode);
-            previewBtn.classList.toggle('active', !isPreviewMode);
+            previewBtn.classList.toggle('active', isPreviewMode);
             previewBtn.textContent = isPreviewMode ? '✏️ Back to Edit' : '👁️ Preview';
         });
 
@@ -431,8 +451,13 @@
                     if (el.tagName === 'IMG') el.src = last.prevDom;
                     else el.style.backgroundImage = last.prevDom;
                 }
+            } else if (last.type === 'placeholder') {
+                if (last.prevOverride === undefined) delete pageData.placeholders[last.selector];
+                else pageData.placeholders[last.selector] = last.prevOverride;
+                const el = document.querySelector(last.selector);
+                if (el) el.setAttribute('placeholder', last.prevDom);
             }
-            hasUnsavedChanges = true;
+            hasUnsavedChanges = undoStack.length > 0;
             updateStatusBadge();
             showEditorToast('↩️ Undid last change.');
         });
@@ -617,7 +642,32 @@
             }
         });
 
-        // Click handler for both images and texts
+        // Support Hero BG button in toolbar & placeholder overrides
+        const heroBgBtn = document.getElementById('hle-hero-bg-btn');
+        const openImageModalFor = (imgEl) => {
+            if (!imgEl) return;
+            activeImageTarget = imgEl;
+            activeImageSelector = getElementSelector(imgEl);
+            const curSrc = imgEl.tagName === 'IMG'
+                ? imgEl.getAttribute('src')
+                : (getBgSrc(imgEl) || imgEl.dataset.bg || '');
+            if (!imgEl.dataset.hleOrigSrc) imgEl.dataset.hleOrigSrc = curSrc;
+            activeImageOriginalSrc = imgEl.dataset.hleOrigSrc;
+            imgPreview.src = curSrc || 'images/20702.jpg.jpeg';
+            imgUrlInput.value = curSrc && !curSrc.startsWith('data:') ? curSrc : '';
+            imgModal.style.display = 'flex';
+            loadGalleryPicker();
+        };
+
+        if (heroBgBtn) {
+            heroBgBtn.addEventListener('click', () => {
+                const activeSlide = document.querySelector('#heroSlideshow .hero-slide.active') || document.querySelector('#heroSlideshow .hero-slide');
+                if (activeSlide) openImageModalFor(activeSlide);
+                else showEditorToast('No hero slide found on this page.', true);
+            });
+        }
+
+        // Click handler for images, hero background, placeholders, texts, and blocking non-editable links
         document.addEventListener('click', (e) => {
             if (!isEditMode || isPreviewMode) return;
             if (e.target.closest('#hle-toolbar, #hle-modal, #hle-pin-modal')) return;
@@ -626,15 +676,29 @@
             if (imgEl) {
                 e.preventDefault();
                 e.stopPropagation();
-                activeImageTarget = imgEl;
-                activeImageSelector = getElementSelector(imgEl);
-                const curSrc = imgEl.tagName === 'IMG' ? imgEl.getAttribute('src') : getBgSrc(imgEl);
-                if (!imgEl.dataset.hleOrigSrc) imgEl.dataset.hleOrigSrc = curSrc;
-                activeImageOriginalSrc = imgEl.dataset.hleOrigSrc;
-                imgPreview.src = curSrc || 'images/20702.jpg.jpeg';
-                imgUrlInput.value = curSrc && !curSrc.startsWith('data:') ? curSrc : '';
-                imgModal.style.display = 'flex';
-                loadGalleryPicker();
+                openImageModalFor(imgEl);
+                return;
+            }
+
+            const phEl = e.target.closest('[data-hle-editable="placeholder"]');
+            if (phEl) {
+                e.preventDefault();
+                e.stopPropagation();
+                const selector = getElementSelector(phEl);
+                if (!selector) return;
+                const prevDom = phEl.getAttribute('placeholder') || '';
+                const nextPh = prompt('Edit input placeholder text:', prevDom);
+                if (nextPh !== null && nextPh !== prevDom) {
+                    const pageData = getPageOverrides();
+                    if (!pageData.placeholders) pageData.placeholders = {};
+                    const prevOverride = pageData.placeholders[selector];
+                    undoStack.push({ type: 'placeholder', selector, prevOverride, prevDom });
+                    pageData.placeholders[selector] = nextPh;
+                    phEl.setAttribute('placeholder', nextPh);
+                    hasUnsavedChanges = true;
+                    updateStatusBadge();
+                    showEditorToast('✏️ Placeholder updated! Click "Save & Publish" when ready.');
+                }
                 return;
             }
 
@@ -663,11 +727,31 @@
                         pageData.texts[selector] = newDom;
                         hasUnsavedChanges = true;
                         updateStatusBadge();
-                        showEditorToast('✏️ Text updated! Click "Save & Publish Live" when ready.');
+                        showEditorToast('✏️ Text updated! Click "Save & Publish" when ready.');
                     }
                     textEl.removeEventListener('blur', finishEdit);
                 };
                 textEl.addEventListener('blur', finishEdit);
+                return;
+            }
+
+            // If user clicked the empty hero overlay background, open active hero slide picker
+            if (e.target.classList && (e.target.classList.contains('hero-overlay') || e.target.id === 'home')) {
+                const activeSlide = document.querySelector('#heroSlideshow .hero-slide.active') || document.querySelector('#heroSlideshow .hero-slide');
+                if (activeSlide) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openImageModalFor(activeSlide);
+                    return;
+                }
+            }
+
+            // Prevent accidental navigation on non-editable links (e.g. footer social icons) during Edit mode
+            const anyLink = e.target.closest('a');
+            if (anyLink) {
+                e.preventDefault();
+                e.stopPropagation();
+                showEditorToast('🔗 Link clicks are paused in Edit Mode. Use Preview or Admin Panel to change URLs.');
             }
         }, true);
     }
@@ -730,7 +814,19 @@
         markEditableElements();
         attachEditorInteractions();
         updateStatusBadge();
-        showEditorToast('✨ Live Editor Active! Click any text or image to edit.');
+
+        // Re-tag dynamically rendered sections (Instructors, Gallery, FAQs, Packages)
+        let markTimer = null;
+        const observer = new MutationObserver(() => {
+            clearTimeout(markTimer);
+            markTimer = setTimeout(() => {
+                markEditableElements();
+                applyOverrides();
+            }, 120);
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        showEditorToast('✨ Live Editor Active! Click any text, photo, or Hero BG to edit.');
     }
 
     // Boot

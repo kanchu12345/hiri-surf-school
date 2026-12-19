@@ -693,6 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 4. Dynamic Live Calculator ---
     const updateCalculator = () => {
+        if (!packageSelect || !groupSizeInput) return;
         const selectedKey = packageSelect.value;
         const groupSize = parseInt(groupSizeInput.value) || 1;
         
@@ -1320,6 +1321,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dFooterBrand) {
             dFooterBrand.innerHTML = `${getTaglineHTML(siteSettings.heroTagline)} — ${siteSettings.footerBrand || 'Your local surf school for beginner, private, and semi-private surf lessons led by Kasun & team.'}`;
         }
+
+        if (siteSettings.mapsEmbedUrl) {
+            document.querySelectorAll('.map-container iframe').forEach(frame => {
+                if (frame.getAttribute('src') !== siteSettings.mapsEmbedUrl) {
+                    frame.src = siteSettings.mapsEmbedUrl;
+                }
+            });
+        }
     };
 
     renderSiteSettings();
@@ -1859,23 +1868,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!db) return;
         db.collection('reviews')
             .where('status', '==', 'approved')
-            .orderBy('createdAt', 'desc')
             .onSnapshot(snapshot => {
-                firestoreReviews = snapshot.docs.map(doc => {
-                    const data = doc.data();
-                    return {
-                        id: doc.id,
-                        name: data.name,
-                        meta: data.meta || 'Google Customer',
-                        rating: data.rating || '★★★★★',
-                        text: data.text,
-                        img: data.img || 'images/69678.jpg.jpeg',
-                        avatarEmoji: ''
-                    };
+                const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                docs.sort((a, b) => {
+                    const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : (Date.parse(a.createdAt) || 0);
+                    const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : (Date.parse(b.createdAt) || 0);
+                    return tb - ta;
                 });
+                firestoreReviews = docs.map(data => ({
+                    id: data.id,
+                    name: data.name,
+                    meta: data.meta || 'Google Customer',
+                    rating: data.rating || '★★★★★',
+                    text: data.text,
+                    img: data.img || 'images/69678.jpg.jpeg',
+                    avatarEmoji: ''
+                }));
                 renderReviews();
             }, err => {
-                console.error("Error listening to approved reviews:", err);
+                console.warn("Approved reviews listener notice:", err);
             });
     };
 
