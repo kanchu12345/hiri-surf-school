@@ -493,10 +493,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const slides = container.querySelectorAll('.hero-slide');
         if (!slides || slides.length === 0) return;
 
+        const hydrateHeroSlide = (slide) => {
+            if (slide && slide.dataset && slide.dataset.bg && !slide.style.backgroundImage) {
+                slide.style.backgroundImage = `url('${slide.dataset.bg}')`;
+            }
+        };
+
         let currentHeroSlide = 0;
         slides.forEach((s, idx) => {
-            if (idx === 0) s.classList.add('active');
-            else s.classList.remove('active');
+            if (idx === 0) {
+                hydrateHeroSlide(s);
+                s.classList.add('active');
+            } else {
+                s.classList.remove('active');
+            }
         });
 
         if (heroSlideshowTimer) clearInterval(heroSlideshowTimer);
@@ -505,6 +515,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (currentSlides.length === 0) return;
             currentSlides[currentHeroSlide].classList.remove('active');
             currentHeroSlide = (currentHeroSlide + 1) % currentSlides.length;
+            hydrateHeroSlide(currentSlides[currentHeroSlide]);
+            // Preload next slide one step ahead
+            hydrateHeroSlide(currentSlides[(currentHeroSlide + 1) % currentSlides.length]);
             currentSlides[currentHeroSlide].classList.add('active');
         }, 4000);
     };
@@ -1646,6 +1659,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         container.style.transform = `translateX(-${galleryCurrentIndex * 100}%)`;
 
+        // Hydrate current & adjacent gallery slide images on demand
+        const slides = container.querySelectorAll('.gallery-slide img');
+        [-1, 0, 1, 2].forEach(offset => {
+            const idx = (galleryCurrentIndex + offset + slides.length) % slides.length;
+            const img = slides[idx];
+            if (img && img.dataset && img.dataset.src && !img.getAttribute('src')) {
+                img.src = img.dataset.src;
+            }
+        });
+
         if (dotsContainer) {
             const dots = dotsContainer.querySelectorAll('.gallery-dot');
             dots.forEach((dot, idx) => {
@@ -1680,7 +1703,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         container.innerHTML = galleryData.map((item, i) => `
             <div class="gallery-slide" style="min-width: 100%; flex-shrink: 0; width: 100%; height: 100%; position: relative;">
-                <img src="${item.img}" alt="Surf lessons in Hiriketiya Beach Sri Lanka - Hiri Surf School moment ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <img ${i < 2 ? `src="${item.img}"` : `data-src="${item.img}"`} loading="lazy" decoding="async" alt="Surf lessons in Hiriketiya Beach Sri Lanka - Hiri Surf School moment ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="img-fallback" style="display: none; height: 100%;"><span>Surf Gallery Image ${i + 1}</span></div>
             </div>
         `).join('');
