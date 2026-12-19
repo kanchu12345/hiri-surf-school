@@ -440,7 +440,10 @@
                 </h1>
                 <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Live GitHub Pages &amp; Firebase Cloud Synchronizer</p>
             </div>
-            <div style="display: flex; gap: 10px; align-items: center;">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <a href="index.html?liveEdit=true" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b132b; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);">
+                    ✨ Open Live Visual Editor
+                </a>
                 <a href="index.html" target="_blank" class="btn btn-outline btn-sm" style="color: var(--accent-blue); border-color: var(--accent-blue); padding: 8px 14px;">
                     👁️ View Live Website
                 </a>
@@ -455,6 +458,9 @@
             <button type="button" class="tab-btn active" data-tab="tab-packages">
                 📦 Surf Packages &amp; Pricing
             </button>
+            <button type="button" class="tab-btn" data-tab="tab-live-editor">
+                ✨ Live Visual Editor (All Texts &amp; Images)
+            </button>
             <button type="button" class="tab-btn" data-tab="tab-gallery">
                 🖼️ Gallery &amp; Photos Manager (<span id="galleryCountBadge">92</span>)
             </button>
@@ -464,6 +470,28 @@
             <button type="button" class="tab-btn" data-tab="tab-settings">
                 ⚙️ Discounts &amp; PIN Passcode
             </button>
+        </div>
+
+        <!-- TAB 0: LIVE VISUAL EDITOR -->
+        <div id="tab-live-editor" class="tab-panel">
+            <div class="editor-card" style="padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+                    <div>
+                        <h2 class="card-title" style="margin-bottom: 4px;">✨ Live Visual Editor — Edit Any Text or Image</h2>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Click directly on any heading, paragraph, button, or photo below to edit it live, then click <strong>Save &amp; Publish Live</strong> inside the top bar.</p>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <select id="liveEditorPageSelect" class="form-input" style="width: auto; padding: 7px 12px; font-size: 0.85rem;">
+                            <option value="index.html?liveEdit=true">🏠 Home Page (index.html)</option>
+                            <option value="location.html?liveEdit=true">📍 Location Page (location.html)</option>
+                            <option value="surf-guide.html?liveEdit=true">📖 Surf Guide Page (surf-guide.html)</option>
+                        </select>
+                        <button type="button" id="reloadLiveEditorBtn" class="btn btn-outline btn-sm">🔄 Reload Frame</button>
+                        <a id="openFullscreenEditorLink" href="index.html?liveEdit=true" target="_blank" class="btn btn-sm" style="background: var(--accent-gold); color: #0b132b; font-weight: 700; text-decoration: none; padding: 7px 14px; border-radius: 8px;">⛶ Open Fullscreen</a>
+                    </div>
+                </div>
+                <iframe id="liveEditorFrame" src="about:blank" style="width: 100%; height: 76vh; min-height: 540px; border: 2px solid var(--border-color); border-radius: 12px; background: #ffffff;"></iframe>
+            </div>
         </div>
 
         <!-- TAB 1: SURF PACKAGES & PRICING -->
@@ -1078,6 +1106,24 @@
             }
 
             // 2. Tab Navigation
+            const liveEditorFrame = document.getElementById('liveEditorFrame');
+            const liveEditorPageSelect = document.getElementById('liveEditorPageSelect');
+            const reloadLiveEditorBtn = document.getElementById('reloadLiveEditorBtn');
+            const openFullscreenEditorLink = document.getElementById('openFullscreenEditorLink');
+
+            function loadLiveEditorFrame(url) {
+                const targetUrl = url || (liveEditorPageSelect ? liveEditorPageSelect.value : 'index.html?liveEdit=true');
+                if (liveEditorFrame) liveEditorFrame.src = targetUrl;
+                if (openFullscreenEditorLink) openFullscreenEditorLink.href = targetUrl;
+            }
+
+            if (liveEditorPageSelect) {
+                liveEditorPageSelect.addEventListener('change', () => loadLiveEditorFrame(liveEditorPageSelect.value));
+            }
+            if (reloadLiveEditorBtn) {
+                reloadLiveEditorBtn.addEventListener('click', () => loadLiveEditorFrame());
+            }
+
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1085,6 +1131,9 @@
                     btn.classList.add('active');
                     const target = btn.getAttribute('data-tab');
                     document.getElementById(target)?.classList.add('active');
+                    if (target === 'tab-live-editor' && liveEditorFrame && (!liveEditorFrame.src || liveEditorFrame.src === 'about:blank')) {
+                        loadLiveEditorFrame();
+                    }
                 });
             });
 
